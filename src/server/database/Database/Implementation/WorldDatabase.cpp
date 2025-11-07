@@ -21,7 +21,9 @@
 void WorldDatabaseConnection::DoPrepareStatements()
 {
     if (!m_reconnecting)
-        m_stmts.resize(MAX_WORLDDATABASE_STATEMENTS); PrepareStatement(WORLD_DEL_LINKED_RESPAWN, "DELETE FROM linked_respawn WHERE guid = ? AND linkType  = ?", CONNECTION_ASYNC);
+        m_stmts.resize(MAX_WORLDDATABASE_STATEMENTS);
+
+    PrepareStatement(WORLD_DEL_LINKED_RESPAWN, "DELETE FROM linked_respawn WHERE guid = ? AND linkType  = ?", CONNECTION_ASYNC);
     PrepareStatement(WORLD_DEL_LINKED_RESPAWN_MASTER, "DELETE FROM linked_respawn WHERE linkedGuid = ? AND linkType = ?", CONNECTION_ASYNC);
     PrepareStatement(WORLD_REP_LINKED_RESPAWN, "REPLACE INTO linked_respawn (guid, linkedGuid, linkType) VALUES (?, ?, ?)", CONNECTION_ASYNC);
     PrepareStatement(WORLD_SEL_CREATURE_TEXT, "SELECT CreatureID, GroupID, ID, Text, Type, Language, Probability, Emote, Duration, Sound, SoundPlayType, BroadcastTextId, TextRange FROM creature_text", CONNECTION_SYNCH);
@@ -92,18 +94,6 @@ void WorldDatabaseConnection::DoPrepareStatements()
     PrepareStatement(WORLD_DEL_GAMEOBJECT_ADDON, "DELETE FROM gameobject_addon WHERE guid = ?", CONNECTION_ASYNC);
     PrepareStatement(WORLD_SEL_GUILD_REWARDS_REQ_ACHIEVEMENTS, "SELECT AchievementRequired FROM guild_rewards_req_achievements WHERE ItemID = ?", CONNECTION_SYNCH);
     PrepareStatement(WORLD_INS_CONDITION, "INSERT INTO conditions (SourceTypeOrReferenceId, SourceGroup, SourceEntry, SourceId, ElseGroup, ConditionTypeOrReference, ConditionTarget, ConditionValue1, ConditionValue2, ConditionValue3, NegativeCondition, ErrorType, ErrorTextId, ScriptName, Comment) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", CONNECTION_ASYNC);
-
-    // DekkCore >
-    PrepareStatement(WORLD_SEL_ARCHAEOLOGY_DIGSITES, "SELECT id, minLevel, minSkillLevel, currencyId FROM archaeology_digsites", CONNECTION_SYNCH);
-    PrepareStatement(WORLD_SEL_ARCHAEOLOGY_ARTIFACT, "SELECT minSkillValue FROM archaeology_artifacts WHERE spellId = ?", CONNECTION_SYNCH);
-
-    //Bots
-    PrepareStatement(WORLD_SEL_ALL_AIWAYPOINTS, "SELECT entry, map, x, y, z, link, helpText FROM aiwaypoints", CONNECTION_SYNCH);
-    PrepareStatement(WORLD_INS_AIWAYPOINTS, "INSERT INTO aiwaypoints (entry, map, x, y, z, link) VALUES (?, ?, ?, ?, ?, ?)", CONNECTION_ASYNC);
-    PrepareStatement(WORLD_UPD_AIWAYPOINTS, "UPDATE aiwaypoints SET map = ?, x = ?, y = ?, z = ?, link = ?, helpText = ? WHERE entry = ?", CONNECTION_ASYNC);
-    PrepareStatement(WORLD_DEL_AIWAYPOINTS, "DELETE FROM aiwaypoints WHERE entry = ?", CONNECTION_ASYNC);
-
-    // < DekkCore
 }
 
 WorldDatabaseConnection::WorldDatabaseConnection(MySQLConnectionInfo& connInfo) : MySQLConnection(connInfo)
